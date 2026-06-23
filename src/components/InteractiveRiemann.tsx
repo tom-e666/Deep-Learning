@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Mafs, Coordinates, Plot } from "mafs";
 import "mafs/core.css";
+import { InlineMath } from "react-katex";
 import { useLanguage } from "@/context/LanguageContext";
 
 export const InteractiveRiemann: React.FC = () => {
@@ -102,9 +103,9 @@ export const InteractiveRiemann: React.FC = () => {
           </div>
 
           <div className="p-3 bg-neutral-50 dark:bg-neutral-900/40 rounded border border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-500 leading-normal">
-            <span className="text-neutral-850 dark:text-neutral-100 font-bold">——</span>{" Solid line: $\\hat{y}$ (Mafs UAT approximation)."} <br />
-            <span className="text-neutral-400 font-bold">——</span>{" Gray line: Target continuous function $f(x)$."} <br />
-            Adjusting the slope w sharpens Sigmoids into steps.
+            <span className="text-neutral-850 dark:text-neutral-100 font-bold">——</span> {t("w2_legend_approx")} <InlineMath math="\hat{y}" /> {t("w2_legend_approx_tail")} <br />
+            <span className="text-neutral-400 font-bold">——</span> {t("w2_legend_target")} <InlineMath math="f(x)" />. <br />
+            {t("w2_legend_slope_desc")}
           </div>
         </div>
       </div>

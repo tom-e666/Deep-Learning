@@ -36,6 +36,10 @@ const translations = {
     w2_interactive_desc: "Đồ thị biểu diễn một đường cong liên tục phức tạp f(x) và một hàm xấp xỉ được cấu thành từ hiệu số của 2 hàm Sigmoid. Tương tác: Kéo thanh trượt w (trọng số) để Sigmoid chuyển thành vách đứng, tạo ra tháp xung (Pulse function) có độ rộng hữu hạn. Tăng số neuron N để xếp chồng các tháp xung, khớp khít vào đường cong gốc tựa tích phân Riemann.",
     w2_slider_w: "Độ dốc (w):",
     w2_slider_n: "Số lượng Neuron (N):",
+    w2_legend_approx: "Đường liền nét: Xấp xỉ UAT của",
+    w2_legend_approx_tail: "(dùng Mafs).",
+    w2_legend_target: "Đường màu xám: Hàm liên tục đích",
+    w2_legend_slope_desc: "Điều chỉnh độ dốc w để làm bén các hàm Sigmoid thành hàm bước.",
 
     // Window 3: Manifold
     w3_title: "3. GIẢ THUYẾT ĐA TẠP (Đầu 2000s)",
@@ -44,11 +48,13 @@ const translations = {
     w3_text_content: "Năm 2000, các nghiên cứu giảm chiều phi tuyến (Isomap, LLE) định hình Giả thuyết Đa tạp (Manifold Hypothesis). Dữ liệu thô phân bộ trong không gian gốc siêu cao chiều (Ambient Space) nhưng thông tin thực sự bị giới hạn ở số bậc tự do rất thấp, phân bố tập trung trên một cấu trúc hình học thấp chiều được nhúng, uốn cong và vò nát gọi là Đa tạp (Manifold).",
     w3_image_caption: "Viên Giấy Vò Nát: Trực quan hóa cấu trúc dữ liệu dạng cuộn Thụy Sĩ (Swiss Roll) trong không gian 3D. Các điểm dữ liệu khác nhãn nằm xen kẽ nếu đo bằng khoảng cách hình học Euclide thông thường, biểu thị sự xoắn bện của không gian khi chưa được gỡ rối.",
     w3_interactive_title: "Disentanglement (Gỡ Rối Không Gian)",
-    w3_interactive_desc: "Mô hình toán học 3D động của một đa tạp bị cuộn tròn. Tương tác: Bấm nút \"Run Hidden Layers\". Trải nghiệm: Hoạt ảnh mô phỏng tác động của ma trận trọng số W (xoay, kéo giãn) kết hợp hàm phi tuyến (bẻ gập). Qua từng lớp, cuộn không gian 3D dần được kéo phẳng thành mặt phẳng 2D tuyến tính, tách biệt hoàn toàn hai cụm dữ liệu.",
+    w3_interactive_desc: "Mô hình toán học 3D động của một đa tạp bị cuộn tròn. Tương tác: Bấm nút \"Chạy các Lớp ẩn (Run Hidden Layers)\". Trải nghiệm: Hoạt ảnh mô phỏng tác động của ma trận trọng số W (xoay, kéo giãn) kết hợp hàm phi tuyến (bẻ gập). Qua từng lớp, cuộn không gian 3D dần được kéo phẳng thành mặt phẳng 2D tuyến tính, tách biệt hoàn toàn hai cụm dữ liệu.",
     w3_btn_run: "Chạy các Lớp ẩn (Run Hidden Layers)",
     w3_btn_reset: "Đặt lại (Reset)",
     w3_status_tangled: "Không gian gốc (Chưa được gỡ rối)",
     w3_status_untangled: "Không gian ẩn (Đã gỡ rối thành công)",
+    w3_layer_input: "Lớp 0 (Đầu vào)",
+    w3_layer_output: "Lớp 4 (Đầu ra)",
 
     // Window 4: AlexNet
     w4_title: "4. CÚ HÍCH ALEXNET (2012)",
@@ -94,6 +100,10 @@ const translations = {
     w2_interactive_desc: "Graph showcasing a complex continuous function f(x) and an approximation constructed from the difference of 2 Sigmoid functions. Interaction: Drag the w (weight) slider to sharpen the Sigmoid slope into a vertical step, creating a finite-width pulse function. Increase the neuron count N to stack these pulses together, fitting the target curve just like a Riemann integral.",
     w2_slider_w: "Slope (w):",
     w2_slider_n: "Neuron Count (N):",
+    w2_legend_approx: "Solid line: UAT approximation of",
+    w2_legend_approx_tail: "(using Mafs).",
+    w2_legend_target: "Gray line: Target continuous function",
+    w2_legend_slope_desc: "Adjusting the slope w sharpens Sigmoids into step functions.",
 
     // Window 3: Manifold
     w3_title: "3. THE MANIFOLD HYPOTHESIS (Early 2000s)",
@@ -107,6 +117,8 @@ const translations = {
     w3_btn_reset: "Reset",
     w3_status_tangled: "Original Space (Entangled)",
     w3_status_untangled: "Hidden Space (Successfully Untangled)",
+    w3_layer_input: "Layer 0 (Input)",
+    w3_layer_output: "Layer 4 (Output)",
 
     // Window 4: AlexNet
     w4_title: "4. ALEXNET BREAKTHROUGH (2012)",
