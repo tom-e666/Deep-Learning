@@ -130,7 +130,7 @@ const LanguageSwitcherButton: React.FC = () => {
       onClick={() => setLanguage(language === "vi" ? "en" : "vi")}
       className="px-2 py-1 border border-neutral-200 dark:border-neutral-800 rounded hover:bg-neutral-50 dark:hover:bg-neutral-900 text-neutral-700 dark:text-neutral-300 font-medium transition-all"
     >
-      {language === "vi" ? "English" : "Tiếng Việt"}
+      {language === "vi" ? "Tiếng Việt" : "English"}
     </button>
   );
 };
