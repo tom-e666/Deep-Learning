@@ -61,7 +61,46 @@ const translations = {
     w4_time: "2012",
     w4_text_title: "Thực Nghiệm Đè Bẹp Lý Thuyết",
     w4_text_content: "Năm 2012, Alex Krizhevsky, Ilya Sutskever và Geoffrey Hinton công bố AlexNet tại cuộc thi ImageNet, đè bẹp các thuật toán thị giác truyền thống. Ý tưởng mạng nhân chập sâu (Deep CNN) vốn có từ thập niên 1990 nhưng bất khả thi trong quá khứ. AlexNet tạo ra bước ngoặt nhờ ba yếu tố thực dụng: Tận dụng kiến trúc tính toán song song của GPU (NVIDIA GTX 580), tập dữ liệu dán nhãn khổng lồ ImageNet, và thay thế hàm Sigmoid bằng hàm ReLU (max(0, x)) để triệt tiêu hiện tượng tiêu biến đạo hàm (Vanishing Gradient). Kỷ nguyên Deep Learning chính thức được giải phóng từ đây.",
-    w4_image_caption: "Sơ đồ chi tiết mạng AlexNet: Gồm 5 lớp chập (Convolutional) và 3 lớp kết nối đầy đủ (Fully Connected). Minh họa trực quan cách các lớp đầu tiên trích xuất đặc trưng hình học thô (cạnh, góc, hướng bóng), các lớp giữa tích hợp thành cấu trúc phức tạp (kết cấu, bộ phận), và lớp cuối đưa ra nhãn cụ thể.",
+    w4_image_caption: "Sơ đồ chi tiết mạng AlexNet: Gồm 5 lớp chập (Convolutional) và 3 lớp kết nối đầy đủ (Fully Connected). Minh họa trực quan cách các lớp đầu tiên trích xuất đặc trưng hình học thô (cạnh, góc, hướng bóng), các lớp giữa tích hợp thành các cấu trúc phức tạp (kết cấu, bộ phận), và lớp cuối đưa ra nhãn cụ thể.",
+
+    // Window 4.1: ResNet
+    w41_title: "4.1 THẢM HỌA KHÔNG GIAN – ĐẠO HÀM TIÊU BIẾN & RESNET (2015)",
+    w41_time: "2015",
+    w41_text_title: "Điểm Chết Khi Mạng Quá Sâu",
+    w41_text_content: "Sau AlexNet, giới AI lao vào cuộc đua tăng độ sâu (Depth). Nhưng họ đâm sầm vào một bức tường toán học: Vanishing Gradient (Tiêu biến đạo hàm). Khi thực hiện lan truyền ngược (Backpropagation) qua quy tắc chuỗi (Chain Rule), các đạo hàm liên tiếp nhân với các ma trận trọng số nhỏ hơn 1, khiến tín hiệu lỗi tiệm cận về 0 trước khi chạm tới các layer đầu tiên. Mạng càng sâu càng bị \"ngu hóa\" và không thể hội tụ. Năm 2015, Kaiming He công bố Residual Networks (ResNet), giới thiệu cơ chế Skip Connection (Đường nối tắt).",
+    w41_math_desc: "Cơ Chế Khóa Gradient: Khi đạo hàm theo x, số 1 đảm bảo dòng chảy gradient truyền ngược nguyên vẹn không bị tiêu biến bởi phép nhân ma trận phi tuyến.",
+    w41_interactive_title: "Thao Tác Cứu Sống Gradient",
+    w41_interactive_desc: "Tương tác: Bật/tắt Skip Connection và điều chỉnh độ sâu (Depth) của mạng. Quan sát dòng chảy gradient từ lớp đầu đến lớp cuối.",
+    w41_slider_depth: "Độ sâu (Số lớp):",
+    w41_toggle_skip: "Đường nối tắt (Skip Connection):",
+    w41_status_dead: "Gradient tiêu biến (Chết não ở các lớp đầu)!",
+    w41_status_alive: "Dòng chảy Gradient thông suốt xuyên suốt mạng!",
+
+    // Window 4.2: Transformer
+    w42_title: "4.2 THẾ GIỚI QUAN SONG SONG – ĐỘT PHÁ TRANSFORMER (2017)",
+    w42_time: "2017",
+    w42_text_title: "Phá Vỡ Tính Cục Bộ",
+    w42_text_content: "Mạng CNN (AlexNet) xử lý thông tin dựa trên tính chất cục bộ (Inductive Bias): các pixel gần nhau thì liên quan nhau. Mạng RNN thì xử lý tuần tự từng bước (Sequential), thắt nút cổ chai thời gian. Năm 2017, nhóm nghiên cứu Google công bố bài báo \"Attention Is All You Need\", khai sinh kiến trúc Transformer. Loại bỏ hoàn toàn tính cục bộ và xử lý tuần tự, Transformer nhìn toàn bộ không gian dữ liệu cùng một lúc thông qua cơ chế Self-Attention (Tự chú ý), cho phép mọi phần tử tương tác trực tiếp với nhau bất kể khoảng cách hình học.",
+    w42_math_desc: "Cơ chế Attention thực hiện tính toán độ tương quan hình học giữa 3 ma trận Q, K, V thông qua tích vô hướng chia tỉ lệ và Softmax.",
+    w42_interactive_title: "Sức Mạnh Của Sự Chú Ý (Self-Attention)",
+    w42_interactive_desc: "Tương tác: Rê chuột vào một từ để xem cách mô hình liên kết các mối quan hệ ngữ nghĩa ngữ cảnh từ xa tức thì trong một bước tính toán.",
+    w42_word_nó: "nó",
+    w42_word_báo: "Con báo",
+    w42_sentence_vi: "Con báo / săn / mồi / vì / nó / đói",
+    w42_sentence_en: "The leopard / hunts / prey / because / it / is hungry",
+
+    // Window 4.3: Saddle Points
+    w43_title: "4.3 HÌNH HỌC TỐI ƯU – BẢN CHẤT CỦA SADDLE POINTS (Tối ưu hóa)",
+    w43_time: "Tối ưu hóa",
+    w43_text_title: "Nỗi Sợ Nhầm Chỗ Của Toán Học Cổ Điển",
+    w43_text_content: "Trong tối ưu hóa truyền thống, người ta sợ nhất mô hình bị kẹt vào các Local Minima (Điểm tối ưu cục bộ) tồi. Tuy nhiên, trong không gian siêu cao chiều của Deep Learning, toán học lý thuyết chỉ ra một sự thật khác: Các điểm có đạo hàm bằng 0 phần lớn là Saddle Points (Điểm yên ngựa)—nơi không gian có chiều cong lên và có chiều cong xuống. Mô hình không bị kẹt trong một cái hố, nó chỉ bị chậm lại ở một vùng bằng phẳng.",
+    w43_math_desc: "Bản chất hình học của Hessian: Điểm yên ngựa chứa cả trị riêng dương và âm, giúp giải phóng khỏi bẫy kẹt cục bộ dễ dàng.",
+    w43_interactive_title: "Thoát Khỏi Điểm Yên Ngựa",
+    w43_interactive_desc: "Tương tác: Bấm nút thả viên bi và bật/tắt thuật toán Adam/Momentum để xem cách động lượng kéo bi thoát bẫy yên ngựa bằng phẳng.",
+    w43_btn_drop: "Thả bi (Drop Ball)",
+    w43_algo: "Thuật toán:",
+    w43_algo_sgd: "SGD truyền thống (Bị kẹt)",
+    w43_algo_adam: "Adam/Momentum (Vượt bẫy)",
 
     // Window 5: SAE / Modern Era
     w5_title: "5. KỶ NGUYÊN MINH BẠCH (Hiện tại)",
@@ -126,6 +165,45 @@ const translations = {
     w4_text_title: "Empirical Success Overcomes Bounded Theory",
     w4_text_content: "In 2012, Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton published AlexNet at the ImageNet competition, crushing traditional computer vision algorithms. The Deep CNN idea existed since the 1990s but was historically unfeasible. AlexNet succeeded via three practical steps: leveraging parallel computing on GPUs (NVIDIA GTX 580), utilizing the massive ImageNet dataset, and replacing Sigmoid with ReLU (max(0, x)) to bypass the Vanishing Gradient barrier. The Deep Learning era was officially unleashed.",
     w4_image_caption: "AlexNet architecture: 5 convolutional layers and 3 fully connected layers. Visualizing how early layers extract low-level geometric features (edges, corners), intermediate layers build complex structures (textures, parts), and final layers output class probabilities.",
+
+    // Window 4.1: ResNet
+    w41_title: "4.1 SPATIAL DEGRADATION – VANISHING GRADIENTS & RESNET (2015)",
+    w41_time: "2015",
+    w41_text_title: "The Dead Point of Deep Networks",
+    w41_text_content: "After AlexNet, the AI field raced to increase network Depth. However, they hit a mathematical wall: Vanishing Gradients. During backpropagation via the chain rule, repeated multiplications by small weights cause error signals to vanish to zero before reaching initial layers. Deeper networks degraded and failed to converge. In 2015, Kaiming He introduced Residual Networks (ResNet), using Skip Connections.",
+    w41_math_desc: "Gradient Shielding: In differentiation with respect to x, the +1 term guarantees gradient flows backward intact without being choked by non-linear matrix multiplication.",
+    w41_interactive_title: "Saving the Gradient Flow",
+    w41_interactive_desc: "Interaction: Toggle Skip Connections and adjust depth. Observe the gradient signal strength from the output to the input layer.",
+    w41_slider_depth: "Depth (Number of Layers):",
+    w41_toggle_skip: "Skip Connection:",
+    w41_status_dead: "Vanished Gradients (Early layers are dead)!",
+    w41_status_alive: "Gradient Flowing Healthy Across All Layers!",
+
+    // Window 4.2: Transformer
+    w42_title: "4.2 GLOBAL VISIONS – THE TRANSFORMER BREAKTHROUGH (2017)",
+    w42_time: "2017",
+    w42_text_title: "Breaking Local Inductive Bias",
+    w42_text_content: "CNNs process information based on spatial locality (pixels close to each other are related). RNNs process sequentially, creating temporal bottlenecks. In 2017, Google researchers published 'Attention Is All You Need', introducing the Transformer. By removing locality and sequential processing, Transformers process the entire input globally using Self-Attention, allowing elements to interact directly regardless of distance.",
+    w42_math_desc: "Scaled Dot-Product Attention: Calculates semantic correlation between Q, K, and V matrices through scaled dot-products and Softmax.",
+    w42_interactive_title: "The Power of Attention Maps",
+    w42_interactive_desc: "Interaction: Hover over a word to see how the model dynamically draws context relationships in a single matrix multiplication step.",
+    w42_word_nó: "it",
+    w42_word_báo: "The leopard",
+    w42_sentence_vi: "Con báo / săn / mồi / vì / nó / đói",
+    w42_sentence_en: "The leopard / hunts / prey / because / it / is hungry",
+
+    // Window 4.3: Saddle Points
+    w43_title: "4.3 OPTIMIZATION GEOMETRY – THE SADDLE POINT FACT (Optimization)",
+    w43_time: "Optimization",
+    w43_text_title: "The Misplaced Fear of Classical Math",
+    w43_text_content: "In classical optimization, developers feared getting stuck in bad Local Minima. However, in high-dimensional deep learning space, theoretical mathematics shows that zero-gradient points are mostly Saddle Points—where some dimensions curve up while others curve down. The model is not trapped; it only slows down near a flat area.",
+    w43_math_desc: "Hessian Eigenvalue Profile: Saddle points have both positive and negative eigenvalues, offering escape routes along descending directions.",
+    w43_interactive_title: "Escaping the Saddle Point",
+    w43_interactive_desc: "Interaction: Drop the ball and choose the algorithm to see how momentum/Adam helps the optimization trajectory escape flat saddle zones.",
+    w43_btn_drop: "Drop Ball",
+    w43_algo: "Algorithm:",
+    w43_algo_sgd: "Standard SGD (Stuck)",
+    w43_algo_adam: "Adam/Momentum (Escaped)",
 
     // Window 5: SAE / Modern Era
     w5_title: "5. THE ERA OF TRANSPARENCY (Present)",

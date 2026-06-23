@@ -14,6 +14,9 @@ const milestones: Milestone[] = [
   { id: "uat", timeKey: "w2_time", titleKey: "w2_title" },
   { id: "manifold", timeKey: "w3_time", titleKey: "w3_title" },
   { id: "alexnet", timeKey: "w4_time", titleKey: "w4_title" },
+  { id: "resnet", timeKey: "w41_time", titleKey: "w41_title" },
+  { id: "transformer", timeKey: "w42_time", titleKey: "w42_title" },
+  { id: "saddle", timeKey: "w43_time", titleKey: "w43_title" },
   { id: "arch", timeKey: "w5_time", titleKey: "w5_title" },
 ];
 
