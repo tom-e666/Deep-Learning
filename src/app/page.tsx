@@ -18,10 +18,10 @@ function DashboardContent() {
       <Timeline />
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto max-h-screen md:px-6">
+      <main className="flex-1 overflow-y-auto h-screen snap-y snap-mandatory scroll-smooth md:px-6">
         
         {/* WINDOW 1: BÌNH MINH & MÙA ĐÔNG AI */}
-        <section id="winter" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center scroll-mt-6">
+        <section id="winter" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center snap-start snap-always">
           <div className="max-w-5xl mx-auto w-full">
             <div className="mb-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <h2 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 font-sans">
@@ -57,7 +57,7 @@ function DashboardContent() {
         </section>
 
         {/* WINDOW 2: ĐỊNH LÝ UAT – GIẤY KHAI SINH TOÁN HỌC */}
-        <section id="uat" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center scroll-mt-6">
+        <section id="uat" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center snap-start snap-always">
           <div className="max-w-5xl mx-auto w-full">
             <div className="mb-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <h2 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 font-sans">
@@ -103,7 +103,7 @@ function DashboardContent() {
         </section>
 
         {/* WINDOW 3: GIẢ THUYẾT ĐA TẠP */}
-        <section id="manifold" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center scroll-mt-6">
+        <section id="manifold" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center snap-start snap-always">
           <div className="max-w-5xl mx-auto w-full">
             <div className="mb-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <h2 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 font-sans">
@@ -142,7 +142,7 @@ function DashboardContent() {
         </section>
 
         {/* WINDOW 4: CÚ HÍCH ALEXNET */}
-        <section id="alexnet" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center scroll-mt-6">
+        <section id="alexnet" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center snap-start snap-always">
           <div className="max-w-5xl mx-auto w-full">
             <div className="mb-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <h2 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 font-sans">
@@ -173,7 +173,7 @@ function DashboardContent() {
         </section>
 
         {/* WINDOW 5: KỶ NGUYÊN MINH BẠCH */}
-        <section id="arch" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center scroll-mt-6">
+        <section id="arch" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center snap-start snap-always">
           <div className="max-w-5xl mx-auto w-full">
             <div className="mb-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <h2 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 font-sans">
