@@ -11,6 +11,57 @@ import { InteractiveDisentangle } from "@/components/InteractiveDisentangle";
 
 function DashboardContent() {
   const { t } = useLanguage();
+  const mainRef = React.useRef<HTMLElement>(null);
+  const sectionIds = ["winter", "uat", "manifold", "alexnet", "arch"];
+  const isScrolling = React.useRef(false);
+
+  React.useEffect(() => {
+    const mainEl = mainRef.current;
+    if (!mainEl) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      // Bỏ qua nếu sự kiện cuộn quá nhỏ
+      if (Math.abs(e.deltaY) < 15) return;
+
+      e.preventDefault();
+
+      if (isScrolling.current) return;
+
+      const scrollPos = mainEl.scrollTop;
+      const height = mainEl.clientHeight;
+      const currentIndex = Math.round(scrollPos / height);
+
+      let targetIndex = currentIndex;
+      if (e.deltaY > 0) {
+        targetIndex = Math.min(sectionIds.length - 1, currentIndex + 1);
+      } else {
+        targetIndex = Math.max(0, currentIndex - 1);
+      }
+
+      if (targetIndex !== currentIndex) {
+        const targetEl = document.getElementById(sectionIds[targetIndex]);
+        if (targetEl) {
+          isScrolling.current = true;
+          
+          // Cuộn mượt đến phần tử đích
+          mainEl.scrollTo({
+            top: targetEl.offsetTop,
+            behavior: "smooth",
+          });
+
+          // Khóa sự kiện cuộn trong 800ms để hoạt ảnh hoàn tất
+          setTimeout(() => {
+            isScrolling.current = false;
+          }, 800);
+        }
+      }
+    };
+
+    mainEl.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      mainEl.removeEventListener("wheel", handleWheel);
+    };
+  }, []);
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-white dark:bg-black text-neutral-900 dark:text-neutral-50 antialiased font-sans">
@@ -18,7 +69,7 @@ function DashboardContent() {
       <Timeline />
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto h-screen snap-y snap-mandatory scroll-smooth md:px-6">
+      <main ref={mainRef} className="flex-1 overflow-y-auto h-screen scroll-smooth md:px-6">
         
         {/* WINDOW 1: BÌNH MINH & MÙA ĐÔNG AI */}
         <section id="winter" className="min-h-screen py-16 px-4 md:px-8 border-b border-neutral-100 dark:border-neutral-900 flex flex-col justify-center snap-start snap-always">
