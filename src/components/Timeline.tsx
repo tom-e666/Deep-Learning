@@ -5,16 +5,16 @@ import { useLanguage } from "@/context/LanguageContext";
 
 interface Milestone {
   id: string;
-  time: string;
+  timeKey: string;
   titleKey: string;
 }
 
 const milestones: Milestone[] = [
-  { id: "winter", time: "Before 1980s", titleKey: "winter_title" },
-  { id: "uat", time: "1989 - 1991", titleKey: "uat_title" },
-  { id: "manifold", time: "Early 2000s", titleKey: "manifold_title" },
-  { id: "alexnet", time: "2012", titleKey: "alexnet_title" },
-  { id: "arch", time: "Present", titleKey: "arch_title" },
+  { id: "winter", timeKey: "w1_time", titleKey: "w1_title" },
+  { id: "uat", timeKey: "w2_time", titleKey: "w2_title" },
+  { id: "manifold", timeKey: "w3_time", titleKey: "w3_title" },
+  { id: "alexnet", timeKey: "w4_time", titleKey: "w4_title" },
+  { id: "arch", timeKey: "w5_time", titleKey: "w5_title" },
 ];
 
 export const Timeline: React.FC = () => {
@@ -91,7 +91,7 @@ export const Timeline: React.FC = () => {
                     isActive ? "text-black dark:text-white font-semibold" : "text-neutral-400"
                   }`}
                 >
-                  {t(m.id + "_time")}
+                  {t(m.timeKey)}
                 </span>
                 <span
                   className={`text-xs mt-1 transition-colors ${
